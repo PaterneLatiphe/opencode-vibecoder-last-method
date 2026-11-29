@@ -60,7 +60,7 @@ OpenCode le propose aussi automatiquement quand la tâche correspond à sa descr
 
 ## Contribuer
 
-Une règle meilleure que celles du skill s'ajoute avec une preuve de gain, pas une préférence. Une coquille ou une précision s'envoie par issue simple ; un changement de méthode passe par une PR liée à l'issue. Format, anonymisation et critères d'acceptation : `CONTRIBUTING.md`. Les issues et les PR de ce dépôt sont publiques.
+Une règle meilleure que celles du skill s'ajoute avec une preuve de gain, pas une préférence. Une coquille ou une précision s'envoie par issue simple ; un changement de méthode passe par une PR liée à l'issue. Quand l'accès est autorisé, l'issue est ouverte automatiquement dès qu'un gain mesurable est établi ; tu reçois la notification GitHub. Format, anonymisation et critères d'acceptation : `CONTRIBUTING.md`. Les issues et les PR de ce dépôt sont publiques.
 
 ## Mots-clés
 
