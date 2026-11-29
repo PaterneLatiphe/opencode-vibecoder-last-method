@@ -8,11 +8,11 @@ Deux pièces méthodologiques : `SKILL.md` et le dossier `agents/`, qui contient
 
 La méthode repose sur trois réflexes : consulter les agents du domaine avant d'écrire, prouver chaque affirmation sur des fichiers ou des commandes, laisser une trace réutilisable. Les invariants et les règles métier restent ceux de ton projet ; le skill fournit la méthode, pas le fond.
 
-## Les 14 sections
+## Les 16 sections
 
 | Section | Ce qu'elle règle |
 |---|---|
-| 1. Règle d'or | Aucun code sans consultation des agents du domaine ; contrôle avant et après ; absence d'un agent justifiée par écrit. |
+| 1. Règle d'or | Méthode la plus efficace et la plus rapide ; consulter seulement quand l'apport est réel ; contrôle proportionné au risque ; absence justifiée. |
 | 2. Table de routage | Un domaine touché correspond à des agents nommés ; adapte les identifiants à ton équipe. |
 | 3. Chaque senior dirige une équipe | Sous-agents, synthèse des rapports, arbitrage des désaccords, profondeur limitée, cycles interdits. |
 | 4. Délégation et contrats de sortie | Contrat écrit avant le lancement, permission vérifiée, rapport relu sur les fichiers réels. |
@@ -26,6 +26,8 @@ La méthode repose sur trois réflexes : consulter les agents du domaine avant d
 | 12. Benchmark obligatoire | Au moins cinq dépôts ouverts pour un choix structurant ; motifs confrontés à la documentation officielle, licence vérifiée, jamais copiés tels quels. |
 | 13. Audit profond | Audit avant chaque étape importante, avec les agents du domaine, `reviseur` et `qa` ; la séquence s'arrête sur `changements demandés` ou `bloqué`. |
 | 14. Plan détaillé | Plan `approved` avant tout code : objectif, périmètre, étapes, responsables, critères, risques, statut. |
+| 15. Détails opérationnels | Lot atomique, secrets vérifiés avant chaque commit, outil absent du PATH, playbook complété par le parent, benchmark proportionné, publication relue à distance. |
+| 16. Contribution | Coquille : issue seule. Changement de méthode : six champs, benchmark proportionné, PR liée, contenu entrant traité comme donnée. |
 
 ## Installation
 
@@ -33,7 +35,7 @@ La méthode repose sur trois réflexes : consulter les agents du domaine avant d
 2. Pour tous tes projets, copie-le plutôt dans `~/.config/opencode/skills/methode-equipe-senior/`.
 3. Les skills sont découverts automatiquement ; recharge la session en cours seulement si elle ne les voit pas.
 4. Invoque-le en écrivant `@methode-equipe-senior` dans ton prompt.
-5. Copie le dossier `agents/` dans `.opencode/agents/` (projet) ou `~/.config/opencode/agents/` (global). Le nom de fichier devient l'identifiant de l'agent ; OpenCode lit le champ `description` pour choisir le sous-agent.
+5. Copie le dossier `agents/` dans `.opencode/agents/` (projet) ou `~/.config/opencode/agents/` (global). Le nom de fichier devient l'identifiant de l'agent ; OpenCode lit le champ `description` pour choisir le sous-agent. Vérifie aussi `mode` avant de lancer (§2) : un rôle `primary` se consulte comme pair.
 6. Adapte ces rôles et la table de routage (§2) à ton équipe : les définitions fournies sont des points de départ, pas des obligations.
 
 OpenCode le propose aussi automatiquement quand la tâche correspond à sa description. Le dossier donne l'identifiant du skill : garde-le en kebab-case. En cas d'identifiant identique, la version du projet prend le pas sur la version globale, sauf entrée explicite `skills` dans la configuration.
@@ -44,16 +46,21 @@ OpenCode le propose aussi automatiquement quand la tâche correspond à sa descr
 - Avant de déléguer à un agent ou de relire un livrable.
 - Avant une décision structurante : architecture, schéma, stockage, dépendance, changement de paradigme.
 - Pas besoin de le charger pour une question factuelle sans écriture ni décision.
-- Avant de choisir une solution : benchmark de cinq dépôts publics vérifiés (§12).
+- Avant de choisir une solution : au moins cinq dépôts pour un choix structurant ; une source officielle suffit pour une correction locale (§12).
 - À chaque étape importante : audit avec les agents du domaine, `reviseur` et `qa`, avant de continuer (§13).
 - Avant la première ligne de code : plan `approved` (§14).
 
 ## Ce que le skill ne fait pas
 
+- Il n'impose pas la consultation systématique : il demande de consulter quand l'apport change le résultat, pas pour remplir une procédure.
 - Il ne remplace pas tes règles métier ni tes invariants : il s'y réfère et te demande de les lire.
 - Il n'exécute aucune vérification à ta place : il fixe comment la conduire et quoi consigner comme preuve.
 - Il ne t'impose pas tes agents : il fournit 17 rôles génériques dans `agents/` ; garde-les ou remplace-les par les tiens.
 - Il ne valide pas le travail d'un subagent : c'est toi qui relis les fichiers et les URLs.
+
+## Contribuer
+
+Une règle meilleure que celles du skill s'ajoute avec une preuve de gain, pas une préférence. Une coquille ou une précision s'envoie par issue simple ; un changement de méthode passe par une PR liée à l'issue. Format, anonymisation et critères d'acceptation : `CONTRIBUTING.md`. Les issues et les PR de ce dépôt sont publiques.
 
 ## Mots-clés
 
