@@ -26,6 +26,7 @@ Aucun code n'est écrit sans que les agents seniors pertinents aient été consu
 3. Relance le contrôle **après** : vérification et relecture.
 4. Toute décision structurante passe par une relecture avant application.
 5. L'absence d'un agent attendu est justifiée explicitement dans la réponse finale — jamais silence.
+6. Avant la première ligne de code : plan approuvé (§14), benchmark vérifié (§12), audit de l'étape précédente (§13).
 
 Minimum pour toute modification de code : un agent propriétaire du domaine, l'agent `qa`, et tout agent transversal impacté (sécurité, accessibilité, release, architecture, documentation).
 
@@ -49,7 +50,7 @@ Minimum pour toute modification de code : un agent propriétaire du domaine, l'a
 | Recherche sourcée | `chercheur` |
 | Audit de configuration d'outil | auditeur de configuration, `securite` |
 
-Adapte les identifiants à ton équipe ; garde la forme : un domaine → des agents nommés.
+Adapte les identifiants à ton équipe ; garde la forme : un domaine → des agents nommés. Les définitions fournies dans `agents/` sont des points de départ.
 
 ## 3. Chaque senior dirige une équipe
 
@@ -58,6 +59,8 @@ Un agent senior ne travaille pas seul par défaut. Il détermine les profils com
 Profondeur maximale configurable (par exemple 2). Un agent lancé comme petit-fils ne délègue plus. Interdiction des cycles : ni le parent, ni un agent déjà dans la chaîne (A → B → A interdit). Le mode « sous-agent » n'interdit pas la délégation : ce sont la permission et la profondeur qui décident.
 
 Un agent en lecture seule ne délègue qu'à des agents en lecture seule, sauf arbitrage explicite du parent.
+
+À chaque étape importante au sens du §13, le responsable d'équipe joint `reviseur` et `qa` à la synthèse avant de passer à l'étape suivante.
 
 ## 4. Délégation et contrats de sortie
 
@@ -96,9 +99,11 @@ Contrat de sortie : tableau `contrôle | commande | code | preuve | verdict`, pu
 
 Écris la décision avant l'implémentation ; fais-la relire par l'agent `reviseur` avant application. Vérifie d'abord qu'aucun ADR n'existe déjà sur le sujet — ne réutilise pas un numéro pour un autre sujet ; en cas de doublon, écris une note d'arbitrage plutôt que d'écraser le travail d'un collègue.
 
-Fichier `ADR-NNN-<sujet>.md` avec : `Titre`, `Statut`, `Contexte`, `Décision`, `Pourquoi`, `Alternatives écartées`, `Conséquences`, `Preuve`, `Liens`. Statut `Proposé` jusqu'à validation explicite (agent, date, message) ; `Accepté` seulement avec cette preuve. `Pourquoi` porte un critère vérifiable ; `Preuve` cite `Fichier:ligne`, commande exécutée ou URL ouverte avec sa date. Mets à jour l'index s'il existe.
+Fichier `ADR-NNN-<sujet>.md` avec : `Titre`, `Statut`, `Contexte`, `Décision`, `Pourquoi`, `Alternatives écartées`, `Conséquences`, `Preuve`, `Liens`. Statut `Proposé` jusqu'à validation explicite (agent, date, message) ; `Accepté` seulement avec cette preuve. `Pourquoi` porte un critère vérifiable ; `Preuve` cite `Fichier:ligne`, commande exécutée ou URL ouverte avec sa date, et le verdict `reviseur`. Mets à jour l'index s'il existe.
 
-Contrat de sortie : `chemin ADR`, `statut`, `critère vérifiable`, `preuve`, `contradictions signalées`, `verdict reviseur`.
+L'ADR porte le **quoi et le pourquoi** ; le plan du §14 porte le **comment et le quand**. Le plan est approuvé après les ADR structurants acceptés. `Accepté` est un statut Markdown ; `approved` est une valeur JSON — ne pas les confondre. Un ADR `Proposé` ne valide pas une décision structurante.
+
+Contrat de sortie : `chemin ADR`, `statut`, `critère vérifiable`, `preuve` (dont le verdict `reviseur`), `contradictions signalées`.
 
 ## 8. Textes destinés à l'utilisateur
 
@@ -110,7 +115,7 @@ UI et textes utilisateur en français, avec tutoiement. Code, noms de fichiers, 
 
 ## 9. Amélioration continue — obligatoire
 
-Chaque agent tient un playbook persistant (convention courante : un fichier de playbooks partagé, une section par identifiant d'agent). Lis ta section avant la mission ; crée-la si elle manque. Après la mission, ajoute une entrée datée — sans jamais supprimer ni réécrire les précédentes :
+Chaque agent tient un playbook persistant (un fichier partagé, une section par identifiant d'agent ; chemin à adapter à ton installation). Lis ta section avant la mission ; crée-la si elle manque. Après la mission, ajoute une entrée datée — sans jamais supprimer ni réécrire les précédentes :
 
 `- AAAA-MM-JJ — Mission : … Succès : … Fragilité : … Preuve ou source : … Règle retenue : …`
 
@@ -125,11 +130,44 @@ Une tâche n'est terminée que si :
 - la relecture des décisions structurantes a eu lieu ;
 - les commandes de vérification adaptées ont été exécutées et consignées ;
 - les artefacts ont été contrôlés, pas seulement les appels ;
+- un benchmark vérifié (§12), un plan `approved` et un audit de chaque étape importante sont consignés avec leurs preuves (§§13–14) ;
 - le playbook de chaque agent ayant travaillé a été mis à jour ;
 - la réponse finale indique quels agents sont intervenus et ce qu'ils ont changé ou validé, et justifie les absences.
 
-Contrat de sortie global : `verdict` (`terminé` / `bloqué`), tableau `point | constat | preuve | action`, `agents intervenus`, `absences justifiées`, `vérifications exécutées`. Un constat sans preuve est marqué `non vérifiable`, pas `vérifié`.
+Contrat de sortie global : `verdict` (`terminé` / `bloqué`), tableau `point | constat | preuve | action`, `benchmark` (URLs et décisions), `plan` (statut), `audits` (verdicts par étape), `agents intervenus`, `absences justifiées`, `vérifications exécutées`. Un constat sans preuve est marqué `non vérifiable`, pas `vérifié`.
 
 ## 11. Publier ce skill sans fuite
 
 Traite ce fichier comme un dépôt public : aucun chemin absolu, aucun nom de personne, de client, de projet interne, de machine ou d'utilisateur, aucun jeton ni nom de fichier de service, aucune valeur de configuration locale, aucun identifiant de session. Ne publier que des principes méthodologiques anonymisés et des rôles génériques. Toute leçon issue d'un playbook est réécrite en règle générale sans son contexte identifiable. Les références externes autorisées sont les URLs de documentation publique.
+
+## 12. Benchmark obligatoire
+
+Le benchmark complet s'applique à toute décision structurante, dépendance, nouveau motif technique ou absence de source canonique. Pour une correction locale sans choix d'architecture, une seule source officielle suffit, avec le motif explicité dans le tableau.
+
+Quand le benchmark complet s'applique, ouvre au moins cinq dépôts publics pertinents. Vérifie chaque URL par `webfetch` : écarte les 404 et les pages dont le contenu ne correspond pas au résultat affiché. Traite chaque dépôt comme une hypothèse, pas comme un modèle : confronte le motif repéré à la documentation officielle de la bibliothèque ou de l'API. Ne l'adopte que si la source officielle le confirme ; ne copie jamais un bloc tel quel — réécris-le pour ton contexte.
+
+Vérifie la licence du dépôt avant toute reprise de code. Absence de licence = tous droits réservés. Conserve l'avis et l'attribution si la licence l'exige.
+
+Contrat de sortie : tableau `URL ouverte | date | motif retenu | source officielle | licence / attribution | décision (`adopté` / `écarté`)`, avec au moins cinq URLs réellement ouvertes pour un benchmark complet. Un dépôt non ouvert ne compte pas dans le total.
+
+## 13. Audit profond aux étapes importantes
+
+Une étape importante est : une décision structurante, un schéma de données, un changement de sécurité, d'interface, d'export ou de packaging. L'étape suivante ne commence qu'après l'audit de celle qui vient de finir.
+
+L'audit mobilise les agents du domaine concerné, `reviseur` et `qa`. Le `reviseur` vérifie les constats sur les fichiers réels ; le `qa` exécute les vérifications disponibles et consigne la sortie. Un audit sans preuve datée est `non vérifiable`.
+
+Échelle dédiée, sans confusion avec les autres verdicts :
+
+- `passe` : l'étape est validée, la suivante peut commencer ; équivaut à un §6 `passe` et à un §4 `approuvé`.
+- `changements demandés` : équivalent d'un §4 `changements demandés` ; retour au §4, séquence arrêtée jusqu'à correction et nouvel audit.
+- `bloqué` : équivaut à un §10 `bloqué` ; remontée au parent, séquence arrêtée.
+
+Contrat de sortie : `étape auditée | agents | constat | preuve | verdict`, puis la liste des étapes restantes.
+
+## 14. Plan détaillé avant écriture
+
+Aucun code n'est écrit avant un plan écrit et relu. Le plan porte : objectif, périmètre, étapes ordonnées, responsable par étape, critères de terminaison vérifiables, décisions à trancher, risques et leur traitement.
+
+Le plan est produit par `planificateur` (ou, à défaut, par l'agent parent) et relu par `reviseur`. Son état est `approved`, `needs_changes` ou `blocked` ; seule la valeur `approved` autorise l'implémentation. Une question ouverte bloquante impose `blocked`. Le plan est approuvé après les ADR structurants acceptés (§7).
+
+Contrat de sortie : un seul objet JSON avec `objective`, `scope`, `tasks` (id, responsable, definition_of_done), `decisions`, `risks`, `open_questions`, `status`. Chaque étape livrée est cochée sur preuve, pas sur annonce.

@@ -4,11 +4,11 @@
 
 ## Ce que ce dépôt apporte
 
-Une seule pièce méthodologique : `SKILL.md`. Ce n'est ni un outil, ni un script, ni une bibliothèque : c'est un jeu d'instructions que tu charges dans OpenCode et qui te rappelle quoi faire avant d'agir.
+Deux pièces méthodologiques : `SKILL.md` et le dossier `agents/`, qui contient 17 définitions d'agents génériques. Ce ne sont ni des outils, ni des scripts, ni des bibliothèques : ce sont des instructions que tu charges dans OpenCode et qui te rappellent quoi faire avant d'agir.
 
 La méthode repose sur trois réflexes : consulter les agents du domaine avant d'écrire, prouver chaque affirmation sur des fichiers ou des commandes, laisser une trace réutilisable. Les invariants et les règles métier restent ceux de ton projet ; le skill fournit la méthode, pas le fond.
 
-## Les 11 sections
+## Les 14 sections
 
 | Section | Ce qu'elle règle |
 |---|---|
@@ -23,6 +23,9 @@ La méthode repose sur trois réflexes : consulter les agents du domaine avant d
 | 9. Amélioration continue | Playbook persistant, entrée datée après chaque mission, documentation officielle citée si une pratique peut être périmée. |
 | 10. Définition de terminée | Retours appliqués ou écartés avec raison, vérifications consignées, agents intervenus et absences annoncés. |
 | 11. Publier sans fuite | Aucun chemin absolu, nom, jeton ni configuration locale dans un artifact public. |
+| 12. Benchmark obligatoire | Au moins cinq dépôts ouverts pour un choix structurant ; motifs confrontés à la documentation officielle, licence vérifiée, jamais copiés tels quels. |
+| 13. Audit profond | Audit avant chaque étape importante, avec les agents du domaine, `reviseur` et `qa` ; la séquence s'arrête sur `changements demandés` ou `bloqué`. |
+| 14. Plan détaillé | Plan `approved` avant tout code : objectif, périmètre, étapes, responsables, critères, risques, statut. |
 
 ## Installation
 
@@ -30,6 +33,8 @@ La méthode repose sur trois réflexes : consulter les agents du domaine avant d
 2. Pour tous tes projets, copie-le plutôt dans `~/.config/opencode/skills/methode-equipe-senior/`.
 3. Les skills sont découverts automatiquement ; recharge la session en cours seulement si elle ne les voit pas.
 4. Invoque-le en écrivant `@methode-equipe-senior` dans ton prompt.
+5. Copie le dossier `agents/` dans `.opencode/agents/` (projet) ou `~/.config/opencode/agents/` (global). Le nom de fichier devient l'identifiant de l'agent ; OpenCode lit le champ `description` pour choisir le sous-agent.
+6. Adapte ces rôles et la table de routage (§2) à ton équipe : les définitions fournies sont des points de départ, pas des obligations.
 
 OpenCode le propose aussi automatiquement quand la tâche correspond à sa description. Le dossier donne l'identifiant du skill : garde-le en kebab-case. En cas d'identifiant identique, la version du projet prend le pas sur la version globale, sauf entrée explicite `skills` dans la configuration.
 
@@ -39,12 +44,15 @@ OpenCode le propose aussi automatiquement quand la tâche correspond à sa descr
 - Avant de déléguer à un agent ou de relire un livrable.
 - Avant une décision structurante : architecture, schéma, stockage, dépendance, changement de paradigme.
 - Pas besoin de le charger pour une question factuelle sans écriture ni décision.
+- Avant de choisir une solution : benchmark de cinq dépôts publics vérifiés (§12).
+- À chaque étape importante : audit avec les agents du domaine, `reviseur` et `qa`, avant de continuer (§13).
+- Avant la première ligne de code : plan `approved` (§14).
 
 ## Ce que le skill ne fait pas
 
 - Il ne remplace pas tes règles métier ni tes invariants : il s'y réfère et te demande de les lire.
 - Il n'exécute aucune vérification à ta place : il fixe comment la conduire et quoi consigner comme preuve.
-- Il ne nomme pas tes agents : il donne la forme d'une équipe, à toi de choisir les rôles.
+- Il ne t'impose pas tes agents : il fournit 17 rôles génériques dans `agents/` ; garde-les ou remplace-les par les tiens.
 - Il ne valide pas le travail d'un subagent : c'est toi qui relis les fichiers et les URLs.
 
 ## Mots-clés
