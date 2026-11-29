@@ -1,0 +1,94 @@
+name: Validate method change
+
+# Le yes/no est le bouton natif « Approve » / « Request changes » de la PR.
+# Le code de la PR n'est jamais coché ni exécuté : tout est lu via l'API.
+
+on:
+  pull_request_review:
+    types: [submitted]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  merge-on-approval:
+    if: github.event.review.state == 'approved' && github.event.review.user.login == 'PaterneLatiphe'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify checklist and content via API
+        id: check
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          set -euo pipefail
+          sha=$(gh api "repos/$REPO/pulls/$PR" --jq '.head.sha')
+          body=$(gh api "repos/$REPO/pulls/$PR" --jq '.body // ""')
+
+          unchecked=$(printf '%s\n' "$body" | grep -c '^- \[ \]' || true)
+          if [ "$unchecked" -ne 0 ]; then
+            echo "decision=reject" >> "$GITHUB_OUTPUT"
+            echo "reason=Cases non cochées dans le modèle de PR ($unchecked)." >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          patches=$(gh api "repos/$REPO/pulls/$PR/files" --jq '.[].patch // ""')
+          if printf '%s\n' "$patches" | grep -Eqi 'gho_|ghp_|github_pat_|AIza|sk-|PRIVATE KEY|C:\\|Lenovo|OneDrive|service\.json'; then
+            echo "decision=reject" >> "$GITHUB_OUTPUT"
+            echo "reason=Secret ou chemin local détecté dans le diff." >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          skill=$(gh api "repos/$REPO/contents/SKILL.md?ref=$sha" --jq '.content' | base64 -d)
+          readme=$(gh api "repos/$REPO/contents/README.md?ref=$sha" --jq '.content' | base64 -d)
+          skill_count=$(printf '%s\n' "$skill" | grep -c '^## [0-9]\+\.' || true)
+          readme_count=$(printf '%s\n' "$readme" | grep -c '^| [0-9]\+\.' || true)
+          if [ "$skill_count" -ne "$readme_count" ]; then
+            echo "decision=reject" >> "$GITHUB_OUTPUT"
+            echo "reason=Sections SKILL ($skill_count) et lignes README ($readme_count) incohérentes." >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          echo "decision=approve" >> "$GITHUB_OUTPUT"
+          echo "reason=Vérifications automatiques passées." >> "$GITHUB_OUTPUT"
+
+      - name: Merge
+        if: steps.check.outputs.decision == 'approve'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        run: gh pr merge "$PR" --repo "$REPO" --squash
+
+      - name: Report
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          DECISION: ${{ steps.check.outputs.decision }}
+          REASON: ${{ steps.check.outputs.reason }}
+        run: |
+          if [ "$DECISION" = "approve" ]; then
+            gh pr comment "$PR" --repo "$REPO" --body "Validation automatique OK : $REASON PR fusionnée."
+          else
+            gh pr comment "$PR" --repo "$REPO" --body "Validation automatique : $REASON PR non fusionnée."
+          fi
+
+      - name: Fail on rejection
+        if: steps.check.outputs.decision == 'reject'
+        run: exit 1
+
+  report-changes-requested:
+    if: github.event.review.state == 'changes_requested' && github.event.review.user.login == 'PaterneLatiphe'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Comment
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        run: gh pr comment "$PR" --repo "$REPO" --body "Changements demandés : la PR reste ouverte, aucune fusion automatique."
